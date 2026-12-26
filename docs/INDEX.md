@@ -22,6 +22,7 @@
 | `source\portallink\src\main\java\com\heishan\portallink\client\gui\PortalLinkConfigScreen.java` | 200 | 8.5 | 设置界面：语言、渲染开关、距离与缩放 | PortalLinkConfigScreen, init, extractRenderState, onClose, isPauseS... |
 | `source\portallink\src\main\java\com\heishan\portallink\client\PortalIdStore.java` | 138 | 4.7 | 传送门持久编号：config/portallink-ids.json，按 PortalRef.key() 分配递增且永不复用 | PortalIdStore, get, idOf, idOf, idOf, count |
 | `source\portallink\src\main\java\com\heishan\portallink\client\PortalLinkClient.java` | 104 | 3.9 | 客户端入口，接线按键、tick、世界渲染、HUD、命令 | PortalLinkClient, onInitializeClient |
+| `source\portallink\src\main\java\com\heishan\portallink\client\PortalLinkModMenu.java` | 13 | 0.4 | Mod Menu 适配：将模组设置页接入模组列表 | PortalLinkModMenu, getModConfigScreenFactory |
 | `source\portallink\src\main\java\com\heishan\portallink\client\render\LinkColorAssigner.java` | 136 | 5.1 | 按链接组分配颜色（黄金比色相，配对同色） | LinkColorAssigner, colorOf, colorOf, colorOf |
 | `source\portallink\src\main\java\com\heishan\portallink\client\render\PortalGhostRenderer.java` | 71 | 3.1 | 绘制对端门幽灵与配对连线 | PortalGhostRenderer |
 | `source\portallink\src\main\java\com\heishan\portallink\client\render\PortalGizmoSupport.java` | 100 | 4.3 | 再导出 gizmo 时统一施加穿透与存活时长 | PortalGizmoSupport |
@@ -71,7 +72,7 @@
 | `source\portallink\src\main\resources\assets\portallink\icon.png` | - | 1.2 | 模组图标（128x128） |  |
 | `source\portallink\src\main\resources\assets\portallink\lang\en_us.json` | 68 | 3.5 | 英文文案 |  |
 | `source\portallink\src\main\resources\assets\portallink\lang\zh_cn.json` | 68 | 3.5 | 中文文案 |  |
-| `source\portallink\src\main\resources\fabric.mod.json` | 31 | 0.8 | 模组元数据：入口、依赖、作者、图标 |  |
+| `source\portallink\src\main\resources\fabric.mod.json` | 37 | 0.9 | 模组元数据：入口、依赖、作者、图标 |  |
 
 ## 文档
 
@@ -85,12 +86,12 @@
 
 | 路径 | 行数 | KB | 用途 | 关键符号 |
 | --- | --- | --- | --- | --- |
-| `source\portallink-fabric-26.4.1\build.gradle` | 58 | 1.3 | 构建脚本：Loom 1.20.0-alpha.37 + MC 26.4 + fabric-api 0.169.2 |  |
-| `source\portallink-fabric-26.4.1\gradle.properties` | 15 | 0.4 | （未标注） |  |
+| `source\portallink-fabric-26.4.1\build.gradle` | 62 | 1.4 | 构建脚本：Loom 1.20.0-alpha.37 + MC 26.4.1 + fabric-api 0.170.0 |  |
+| `source\portallink-fabric-26.4.1\gradle.properties` | 16 | 0.4 | （未标注） |  |
 | `source\portallink-fabric-26.4.1\gradle\wrapper\gradle-wrapper.properties` | 11 | 0.4 | （未标注） |  |
 | `source\portallink-fabric-26.4.1\settings.gradle` | 12 | 0.2 | 工程名与插件仓库（Fabric maven） |  |
-| `source\portallink-fabric-26.4\build.gradle` | 58 | 1.3 | 构建脚本：Loom 1.20.0-alpha.37 + MC 26.4 + fabric-api 0.169.2 |  |
-| `source\portallink-fabric-26.4\gradle.properties` | 15 | 0.4 | （未标注） |  |
+| `source\portallink-fabric-26.4\build.gradle` | 62 | 1.4 | 构建脚本：Loom 1.20.0-alpha.37 + MC 26.4 + fabric-api 0.169.2 |  |
+| `source\portallink-fabric-26.4\gradle.properties` | 16 | 0.4 | （未标注） |  |
 | `source\portallink-fabric-26.4\gradle\wrapper\gradle-wrapper.properties` | 11 | 0.4 | （未标注） |  |
 | `source\portallink-fabric-26.4\settings.gradle` | 12 | 0.2 | 工程名与插件仓库（Fabric maven） |  |
 | `source\portallink-neoforge-1.21.1\build.gradle` | 52 | 1.2 | 构建脚本：Loom 配置、依赖、客户端游戏测试开关 |  |
@@ -109,8 +110,8 @@
 | `source\portallink-neoforge-26.4\gradle.properties` | 18 | 0.5 | （未标注） |  |
 | `source\portallink-neoforge-26.4\gradle\wrapper\gradle-wrapper.properties` | 11 | 0.4 | （未标注） |  |
 | `source\portallink-neoforge-26.4\settings.gradle` | 8 | 0.2 | 工程名与插件仓库（NeoForged maven） |  |
-| `source\portallink\build.gradle` | 58 | 1.3 | 构建脚本：Loom 配置、依赖、客户端游戏测试开关 |  |
-| `source\portallink\gradle.properties` | 15 | 0.4 | Minecraft/加载器/API 版本参数（ASCII） |  |
+| `source\portallink\build.gradle` | 62 | 1.4 | 构建脚本：Loom 配置、依赖、客户端游戏测试开关 |  |
+| `source\portallink\gradle.properties` | 16 | 0.4 | Minecraft/加载器/API 版本参数（ASCII） |  |
 | `source\portallink\gradle\wrapper\gradle-wrapper.properties` | 11 | 0.4 | Gradle Wrapper 版本与下载地址（已指向腾讯镜像） |  |
 | `source\portallink\settings.gradle` | 12 | 0.2 | 仓库与工程名 |  |
 
@@ -121,7 +122,7 @@
 | `tools\backup.ps1` | 172 | 6.2 | 源码 zip 备份 + 操作日志追加（每次改文件前先跑） |  |
 | `tools\build.ps1` | 131 | 4.8 | 构建入口：自动定位 JDK25 与工程内 Gradle，提供 compile/gametest/build 三档 |  |
 | `tools\deploy.ps1` | 130 | 5.3 | 把最新 jar 部署到实例 mods\，先清旧版本再复制并校验 SHA256（每次改完都要跑） |  |
-| `tools\file-index-notes.txt` | 357 | 58 | 文件用途标注数据源（人工维护） |  |
+| `tools\file-index-notes.txt` | 362 | 58.6 | 文件用途标注数据源（人工维护） |  |
 | `tools\file-index.ps1` | 245 | 9.7 | 生成 docs\INDEX.md 与执行 -Check 门禁 |  |
 | `tools\launch-instance.ps1` | 191 | 8.6 | 按实例 json 直接启动客户端（等价启动器），用于验证「部署后的 jar」 |  |
 
@@ -138,13 +139,14 @@
 
 | 路径 | 行数 | KB | 用途 | 关键符号 |
 | --- | --- | --- | --- | --- |
+| `.github\workflows\release.yml` | 136 | 3.9 | tag 推送或手动触发七个构建目标，生成 SHA-256 并发布 GitHub Release |  |
 | `.gitignore` | 56 | 1.5 | （未标注） |  |
 | `备份\PORTALLINK-1.16.4-程序+源码+说明.zip` | - | 562.2 | （未标注） |  |
 | `LICENSE` | 27 | 1.2 | MIT 许可证 |  |
 | `mod\portallink-1.0.0.jar` | - | 73.1 | （未标注） |  |
 | `PACKAGE.md` | 177 | 8.6 | 发布包说明与校验 |  |
 | `portallink-1.16.3-release.zip` | - | 333.5 | （未标注） |  |
-| `README.md` | 187 | 8.2 | 对外说明：功能、操作、原理、安装 |  |
+| `README.md` | 193 | 8.7 | 对外说明：功能、操作、原理、安装 |  |
 | `source\portallink-fabric-26.4.1\gradle\wrapper\gradle-wrapper.jar` | - | 46.4 | （未标注） |  |
 | `source\portallink-fabric-26.4.1\gradlew` | 248 | 8.5 | （未标注） |  |
 | `source\portallink-fabric-26.4.1\gradlew.bat` | 82 | 2.8 | （未标注） |  |
@@ -167,6 +169,7 @@
 | `source\portallink-fabric-26.4.1\src\main\java\com\heishan\portallink\client\gui\PortalLinkConfigScreen.java` | 199 | 8.4 | 设置界面：语言、渲染开关、距离与缩放（26.4.1 移植，同 Fabric 26.3） | PortalLinkConfigScreen, init, extractRenderState, onClose, isPauseS... |
 | `source\portallink-fabric-26.4.1\src\main\java\com\heishan\portallink\client\PortalIdStore.java` | 138 | 4.7 | 传送门持久编号：config/portallink-ids.json，按 PortalRef.key() 分配递增且永不复用（26.4.1 移植，同 Fabric 26.3） | PortalIdStore, get, idOf, idOf, idOf, count |
 | `source\portallink-fabric-26.4.1\src\main\java\com\heishan\portallink\client\PortalLinkClient.java` | 104 | 3.9 | 客户端入口，接线按键、tick、世界渲染、HUD、命令（26.4.1 移植，同 Fabric 26.3） | PortalLinkClient, onInitializeClient |
+| `source\portallink-fabric-26.4.1\src\main\java\com\heishan\portallink\client\PortalLinkModMenu.java` | 13 | 0.4 | Mod Menu 适配：将模组设置页接入模组列表（26.4.1 移植，同 Fabric 26.3） | PortalLinkModMenu, getModConfigScreenFactory |
 | `source\portallink-fabric-26.4.1\src\main\java\com\heishan\portallink\client\render\LinkColorAssigner.java` | 136 | 5.1 | 按链接组分配颜色（黄金比色相，配对同色）（26.4.1 移植，同 Fabric 26.3） | LinkColorAssigner, colorOf, colorOf, colorOf |
 | `source\portallink-fabric-26.4.1\src\main\java\com\heishan\portallink\client\render\PortalGhostRenderer.java` | 71 | 3.1 | 绘制对端门幽灵与配对连线（26.4.1 移植，同 Fabric 26.3） | PortalGhostRenderer |
 | `source\portallink-fabric-26.4.1\src\main\java\com\heishan\portallink\client\render\PortalGizmoSupport.java` | 100 | 4.3 | 再导出 gizmo 时统一施加穿透与存活时长（26.4.1 移植，同 Fabric 26.3） | PortalGizmoSupport |
@@ -198,7 +201,7 @@
 | `source\portallink-fabric-26.4.1\src\main\resources\assets\portallink\icon.png` | - | 1.2 | （未标注） |  |
 | `source\portallink-fabric-26.4.1\src\main\resources\assets\portallink\lang\en_us.json` | 68 | 3.5 | （未标注） |  |
 | `source\portallink-fabric-26.4.1\src\main\resources\assets\portallink\lang\zh_cn.json` | 68 | 3.5 | （未标注） |  |
-| `source\portallink-fabric-26.4.1\src\main\resources\fabric.mod.json` | 31 | 0.8 | （未标注） |  |
+| `source\portallink-fabric-26.4.1\src\main\resources\fabric.mod.json` | 37 | 0.9 | （未标注） |  |
 | `source\portallink-fabric-26.4\gradle\wrapper\gradle-wrapper.jar` | - | 46.4 | （未标注） |  |
 | `source\portallink-fabric-26.4\gradlew` | 248 | 8.5 | （未标注） |  |
 | `source\portallink-fabric-26.4\gradlew.bat` | 82 | 2.8 | （未标注） |  |
@@ -221,6 +224,7 @@
 | `source\portallink-fabric-26.4\src\main\java\com\heishan\portallink\client\gui\PortalLinkConfigScreen.java` | 199 | 8.4 | 设置界面：语言、渲染开关、距离与缩放（26.4 移植，同 Fabric 26.3） | PortalLinkConfigScreen, init, extractRenderState, onClose, isPauseS... |
 | `source\portallink-fabric-26.4\src\main\java\com\heishan\portallink\client\PortalIdStore.java` | 138 | 4.7 | 传送门持久编号：config/portallink-ids.json，按 PortalRef.key() 分配递增且永不复用（26.4 移植，同 Fabric 26.3） | PortalIdStore, get, idOf, idOf, idOf, count |
 | `source\portallink-fabric-26.4\src\main\java\com\heishan\portallink\client\PortalLinkClient.java` | 104 | 3.9 | 客户端入口，接线按键、tick、世界渲染、HUD、命令（26.4 移植，同 Fabric 26.3） | PortalLinkClient, onInitializeClient |
+| `source\portallink-fabric-26.4\src\main\java\com\heishan\portallink\client\PortalLinkModMenu.java` | 13 | 0.4 | Mod Menu 适配：将模组设置页接入模组列表（26.4 移植，同 Fabric 26.3） | PortalLinkModMenu, getModConfigScreenFactory |
 | `source\portallink-fabric-26.4\src\main\java\com\heishan\portallink\client\render\LinkColorAssigner.java` | 136 | 5.1 | 按链接组分配颜色（黄金比色相，配对同色）（26.4 移植，同 Fabric 26.3） | LinkColorAssigner, colorOf, colorOf, colorOf |
 | `source\portallink-fabric-26.4\src\main\java\com\heishan\portallink\client\render\PortalGhostRenderer.java` | 71 | 3.1 | 绘制对端门幽灵与配对连线（26.4 移植，同 Fabric 26.3） | PortalGhostRenderer |
 | `source\portallink-fabric-26.4\src\main\java\com\heishan\portallink\client\render\PortalGizmoSupport.java` | 100 | 4.3 | 再导出 gizmo 时统一施加穿透与存活时长（26.4 移植，同 Fabric 26.3） | PortalGizmoSupport |
@@ -252,7 +256,7 @@
 | `source\portallink-fabric-26.4\src\main\resources\assets\portallink\icon.png` | - | 1.2 | 模组图标（128x128）（26.4 移植，同 Fabric 26.3） |  |
 | `source\portallink-fabric-26.4\src\main\resources\assets\portallink\lang\en_us.json` | 68 | 3.5 | 英文文案（26.4 移植，同 Fabric 26.3） |  |
 | `source\portallink-fabric-26.4\src\main\resources\assets\portallink\lang\zh_cn.json` | 68 | 3.5 | 中文文案（26.4 移植，同 Fabric 26.3） |  |
-| `source\portallink-fabric-26.4\src\main\resources\fabric.mod.json` | 31 | 0.8 | 模组元数据：入口、依赖、作者、图标（26.4 移植，同 Fabric 26.3） |  |
+| `source\portallink-fabric-26.4\src\main\resources\fabric.mod.json` | 37 | 0.9 | 模组元数据：入口、依赖、作者、图标（26.4 移植，同 Fabric 26.3） |  |
 | `source\portallink-neoforge-1.21.1\gradle\wrapper\gradle-wrapper.jar` | - | 46.4 | Gradle Wrapper 引导 jar（二进制，禁止手工读取） |  |
 | `source\portallink-neoforge-1.21.1\gradlew` | 248 | 8.5 | Gradle 启动脚本（Unix） |  |
 | `source\portallink-neoforge-1.21.1\gradlew.bat` | 82 | 2.8 | Gradle 启动脚本（Windows） |  |

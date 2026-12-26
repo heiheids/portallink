@@ -3,6 +3,8 @@
 # 规则：新增/重命名的源文件必须在此加一行，否则 -Check 会报"未标注用途"。
 # 用途写"这个文件负责什么"，不写"它里面有什么"。
 
+.github/workflows/release.yml=tag 推送或手动触发七个构建目标，生成 SHA-256 并发布 GitHub Release
+
 source/portallink/src/main/java/com/heishan/portallink/core/LinkGroups.java=把门按「互指配对」分组，决定配色；单向链接不夺走真配对的身份色
 source/portallink/src/main/java/com/heishan/portallink/core/RangeMarker.java=一个认领范围的几何：中心、半边长、归属门、所属链接组
 source/portallink/src/main/java/com/heishan/portallink/core/RangePlanner.java=规划本维度要画的认领范围（以对端门为中心）
@@ -23,6 +25,7 @@ source/portallink/src/main/java/com/heishan/portallink/core/LinkageMath.java=坐
 source/portallink/src/main/java/com/heishan/portallink/core/LinkageResolver.java=纯函数实现原版最近门匹配，并判定双向对称性（串门）
 source/portallink/src/main/java/com/heishan/portallink/client/PortalIdStore.java=传送门持久编号：config/portallink-ids.json，按 PortalRef.key() 分配递增且永不复用
 source/portallink/src/main/java/com/heishan/portallink/client/PortalLinkClient.java=客户端入口，接线按键、tick、世界渲染、HUD、命令
+source/portallink/src/main/java/com/heishan/portallink/client/PortalLinkModMenu.java=Mod Menu 适配：将模组设置页接入模组列表
 source/portallink/src/main/java/com/heishan/portallink/client/ClientPortalLinkState.java=快照缓存与扫描调度：移动阈值、维度变更、服务端线程投递
 source/portallink/src/main/java/com/heishan/portallink/client/ConflictNotifier.java=检测到不对称链接时的一次性聊天警告
 source/portallink/src/main/java/com/heishan/portallink/client/command/PortalLinkCommand.java=/portallink 系列客户端命令：列出、重扫、开关、开设置
@@ -197,6 +200,7 @@ source/portallink-fabric-26.4/src/main/java/com/heishan/portallink/core/LinkageM
 source/portallink-fabric-26.4/src/main/java/com/heishan/portallink/core/LinkageResolver.java=纯函数实现原版最近门匹配，并判定双向对称性（串门）（26.4 移植，同 Fabric 26.3）
 source/portallink-fabric-26.4/src/main/java/com/heishan/portallink/client/PortalIdStore.java=传送门持久编号：config/portallink-ids.json，按 PortalRef.key() 分配递增且永不复用（26.4 移植，同 Fabric 26.3）
 source/portallink-fabric-26.4/src/main/java/com/heishan/portallink/client/PortalLinkClient.java=客户端入口，接线按键、tick、世界渲染、HUD、命令（26.4 移植，同 Fabric 26.3）
+source/portallink-fabric-26.4/src/main/java/com/heishan/portallink/client/PortalLinkModMenu.java=Mod Menu 适配：将模组设置页接入模组列表（26.4 移植，同 Fabric 26.3）
 source/portallink-fabric-26.4/src/main/java/com/heishan/portallink/client/ClientPortalLinkState.java=快照缓存与扫描调度：移动阈值、维度变更、服务端线程投递（26.4 移植，同 Fabric 26.3）
 source/portallink-fabric-26.4/src/main/java/com/heishan/portallink/client/ConflictNotifier.java=检测到不对称链接时的一次性聊天警告（26.4 移植，同 Fabric 26.3）
 source/portallink-fabric-26.4/src/main/java/com/heishan/portallink/client/command/PortalLinkCommand.java=/portallink 系列客户端命令：列出、重扫、开关、开设置（26.4 移植，同 Fabric 26.3）
@@ -286,6 +290,7 @@ source/portallink-fabric-26.4.1/src/main/java/com/heishan/portallink/client/Clie
 source/portallink-fabric-26.4.1/src/main/java/com/heishan/portallink/client/ConflictNotifier.java=检测到不对称链接时的一次性聊天警告（26.4.1 移植，同 Fabric 26.3）
 source/portallink-fabric-26.4.1/src/main/java/com/heishan/portallink/client/PortalIdStore.java=传送门持久编号：config/portallink-ids.json，按 PortalRef.key() 分配递增且永不复用（26.4.1 移植，同 Fabric 26.3）
 source/portallink-fabric-26.4.1/src/main/java/com/heishan/portallink/client/PortalLinkClient.java=客户端入口，接线按键、tick、世界渲染、HUD、命令（26.4.1 移植，同 Fabric 26.3）
+source/portallink-fabric-26.4.1/src/main/java/com/heishan/portallink/client/PortalLinkModMenu.java=Mod Menu 适配：将模组设置页接入模组列表（26.4.1 移植，同 Fabric 26.3）
 source/portallink-fabric-26.4.1/src/main/java/com/heishan/portallink/client/command/PortalLinkCommand.java=/portallink 系列客户端命令：列出、重扫、开关、开设置（26.4.1 移植，同 Fabric 26.3）
 source/portallink-fabric-26.4.1/src/main/java/com/heishan/portallink/client/gui/FloatSlider.java=浮点区间滑块（保留一位小数）（26.4.1 移植，同 Fabric 26.3）
 source/portallink-fabric-26.4.1/src/main/java/com/heishan/portallink/client/gui/IntSlider.java=整数区间滑块（26.4.1 移植，同 Fabric 26.3）

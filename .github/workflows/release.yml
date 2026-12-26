@@ -1,0 +1,136 @@
+name: Build and publish release
+
+on:
+  push:
+    tags:
+      - '**'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to build and publish (for example v1.18.1)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.id }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: fabric-26.3
+            directory: source/portallink
+            java: '25'
+          - id: neoforge-26.3
+            directory: source/portallink-neoforge-26.3
+            java: '25'
+          - id: fabric-26.4
+            directory: source/portallink-fabric-26.4
+            java: '25'
+          - id: neoforge-26.4
+            directory: source/portallink-neoforge-26.4
+            java: '25'
+          - id: fabric-26.4.1
+            directory: source/portallink-fabric-26.4.1
+            java: '25'
+          - id: neoforge-26.4.1
+            directory: source/portallink-neoforge-26.4.1
+            java: '25'
+          - id: neoforge-1.21.1
+            directory: source/portallink-neoforge-1.21.1
+            java: '21'
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', github.event.inputs.tag) || github.ref }}
+
+      - name: Set up Java ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build jar
+        working-directory: ${{ matrix.directory }}
+        run: bash ./gradlew build --no-daemon --console=plain
+
+      - name: Stage jar and SHA-256
+        working-directory: ${{ matrix.directory }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t jars < <(
+            find build/libs -maxdepth 1 -type f -name '*.jar' \
+              ! -name '*-sources.jar' \
+              ! -name '*-dev.jar' \
+              ! -name '*-javadoc.jar' \
+              | sort
+          )
+          if [[ ${#jars[@]} -ne 1 ]]; then
+            printf 'Expected exactly one distributable jar; found %s:\n' "${#jars[@]}" >&2
+            printf '%s\n' "${jars[@]}" >&2
+            exit 1
+          fi
+
+          release_dir="$RUNNER_TEMP/release-assets"
+          mkdir -p "$release_dir"
+          jar_name="$(basename "${jars[0]}")"
+          cp "${jars[0]}" "$release_dir/$jar_name"
+          (
+            cd "$release_dir"
+            sha256sum "$jar_name" > "$jar_name.sha256"
+          )
+
+      - name: Upload jar and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.id }}
+          path: ${{ runner.temp }}/release-assets/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all built jars
+        uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Verify jars and create aggregate checksum
+        working-directory: release-assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          jars=( *.jar )
+          if [[ ${#jars[@]} -ne 7 ]]; then
+            printf 'Expected seven release jars; found %s\n' "${#jars[@]}" >&2
+            exit 1
+          fi
+          for jar in "${jars[@]}"; do
+            sha256sum --check "$jar.sha256"
+          done
+          sha256sum "${jars[@]}" > SHA256SUMS
+
+      - name: Publish jars and checksums
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: release-assets/*

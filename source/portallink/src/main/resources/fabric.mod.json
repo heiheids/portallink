@@ -20,6 +20,9 @@
 		],
 		"client": [
 			"com.heishan.portallink.client.PortalLinkClient"
+		],
+		"modmenu": [
+			"com.heishan.portallink.client.PortalLinkModMenu"
 		]
 	},
 	"depends": {
@@ -27,5 +30,8 @@
 		"minecraft": ">=26.3 <26.4",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
 	}
 }

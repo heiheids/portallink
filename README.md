@@ -19,6 +19,11 @@ Preview Nether portal linkage in Minecraft **26.4.1 / 26.4 / 26.3 (Fabric)** and
 七个目标共用同一套 `core/`（链接算法）、配置、传送门编号与扫描策略，差别只在加载器胶水层与渲染层。
 构建方法、版本坐标与实测结论见 `docs\mod_context.md` 第 11 节与「26.4.1 适配记录」。
 
+## 自动发布 / Automated releases
+
+推送任意 Git tag 会自动构建七个目标，将各自的 jar、同名 `.sha256` 校验文件和汇总 `SHA256SUMS` 上传到 GitHub Release。
+也可以在 Actions 中手动运行 **Build and publish release**，并填写一个已存在的 tag。
+
 ---
 
 作者：**黑山大叔**
@@ -125,7 +130,8 @@ The mod renders the actual linkage: which portal sends you where, and which port
 
 ## 依赖 / Dependencies
 
-只依赖 **Fabric API**，没有引入任何其他第三方库。
+Fabric 构建需要 **Fabric API**。**Mod Menu 可选**：安装后可从模组列表打开设置；未安装时仍可用模组内的设置快捷键。
+NeoForge 构建直接在 NeoForge 模组列表提供设置入口。
 
 ## 测试覆盖 / Test coverage
 
